@@ -65,7 +65,7 @@
   <div class="rr-words">
     {#each tokens as t, i (t + i)}
       <button class="rr-w {wcls(i)}" onclick={() => setPos(i)}>
-        {t}{#if i > pos}<span class="rr-mask-x"> ✕</span>{/if}
+        {t}{#if i > pos}<span class="rr-mask-x">✕</span>{/if}
       </button>
     {/each}
   </div>

@@ -116,8 +116,9 @@
     <div class="cs-body" bind:this={box}>
       {#each messages as m, i (i)}
         <div class="cs-msg {m.who}">
-          {m.text}{#if m.who === "ai" && busy && i === messages.length - 1}<span class="cs-caret"
-            ></span>{/if}
+          {m.text}{#if m.who === "ai" && busy && i === messages.length - 1}
+            <span class="cs-caret"></span>
+          {/if}
         </div>
       {/each}
     </div>

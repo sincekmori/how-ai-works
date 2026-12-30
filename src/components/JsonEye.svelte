@@ -53,11 +53,14 @@
     <span class="je-brace">&#123;</span>
     {#each T.rows as row, i (row.key)}
       <div class="je-line">
-        <button class="je-key {i === sel ? 'on' : ''}" onclick={() => (sel = i)} type="button"
-          >"{row.key}"</button
-        ><span class="je-colon">:</span>
-        <span class="je-val {row.kind} {i === sel ? 'on' : ''}">{row.val}</span
-        >{#if i < T.rows.length - 1}<span class="je-comma">,</span>{/if}
+        <button class="je-key {i === sel ? 'on' : ''}" onclick={() => (sel = i)} type="button">
+          "{row.key}"
+        </button><span class="je-colon">:</span>
+        <span class="je-val {row.kind} {i === sel ? 'on' : ''}">{row.val}</span>{#if
+          i < T.rows.length - 1
+        }
+          <span class="je-comma">,</span>
+        {/if}
         <span class="je-kind">{T.kindLabel[row.kind]}</span>
       </div>
     {/each}

@@ -123,9 +123,21 @@
         </marker>
       </defs>
       <path class="sl-axis" d="M30,20 L30,210 L250,210"></path>
-      <line class="sl-vec-a" x1={X(0)} y1={Y(0)} x2={X(ax)} y2={Y(ay)} marker-end="url(#sl-ah-a)"
+      <line
+        class="sl-vec-a"
+        x1={X(0)}
+        y1={Y(0)}
+        x2={X(ax)}
+        y2={Y(ay)}
+        marker-end="url(#sl-ah-a)"
       ></line>
-      <line class="sl-vec-b" x1={X(0)} y1={Y(0)} x2={X(bx)} y2={Y(by)} marker-end="url(#sl-ah-b)"
+      <line
+        class="sl-vec-b"
+        x1={X(0)}
+        y1={Y(0)}
+        x2={X(bx)}
+        y2={Y(by)}
+        marker-end="url(#sl-ah-b)"
       ></line>
       <text class="sl-lbl-a" x={X(ax) + 6} y={Y(ay) - 6}>A</text>
       <text class="sl-lbl-b" x={X(bx) + 6} y={Y(by) + 12}>B</text>

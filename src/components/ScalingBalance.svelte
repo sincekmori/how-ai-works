@@ -59,7 +59,5 @@
   <p class="ll-errlabel">{@html T.lossLabel(loss.toFixed(2))}</p>
   <div class="ll-bar-track"><div class="ll-bar-fill" style={`width:${lossPct}%`}></div></div>
 
-  <p class="ll-status">
-    {verdict}{T.tail}
-  </p>
+  <p class="ll-status">{verdict}{T.tail}</p>
 </div>

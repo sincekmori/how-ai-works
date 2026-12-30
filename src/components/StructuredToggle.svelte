@@ -97,10 +97,12 @@
   <p class="nw-prompt">{T.prompt}</p>
 
   <div class="ll-controls">
-    <button class="btn {mode === 'free' ? 'btn--accent' : ''}" onclick={setFree}>{T.freeBtn}</button
-    >
-    <button class="btn {mode === 'json' ? 'btn--accent' : ''}" onclick={setJson}>{T.jsonBtn}</button
-    >
+    <button class="btn {mode === 'free' ? 'btn--accent' : ''}" onclick={setFree}>
+      {T.freeBtn}
+    </button>
+    <button class="btn {mode === 'json' ? 'btn--accent' : ''}" onclick={setJson}>
+      {T.jsonBtn}
+    </button>
     <button class="btn" onclick={again}>{T.again}</button>
   </div>
 

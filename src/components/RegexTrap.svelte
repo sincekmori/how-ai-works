@@ -103,9 +103,9 @@
   <div class="ll-controls">
     <span class="sb-label" style="flex:0 0 auto">{T.pick}</span>
     {#each T.patterns as p, i (p.re)}
-      <button class="btn {i === sel ? 'btn--accent' : ''} je-mono" onclick={() => (sel = i)}
-        >{p.label}</button
-      >
+      <button class="btn {i === sel ? 'btn--accent' : ''} je-mono" onclick={() => (sel = i)}>
+        {p.label}
+      </button>
     {/each}
   </div>
 
@@ -113,14 +113,14 @@
     <div class="rx-list">
       {#each T.sentences as sentence, i (sentence)}
         <div class="rx-row">
-          <span class="rx-sentence"
-            >{#each rows[i].segs as seg (seg.text)}<span class={seg.hit ? "rx-hit" : ""}
-                >{seg.text}</span
-              >{/each}</span
-          >
-          <span class="rx-verdict {rows[i].correct ? 'ok' : 'ng'}"
-            >{rows[i].matched ? (rows[i].correct ? T.ok : T.ngNum(rows[i].num)) : T.none}</span
-          >
+          <span class="rx-sentence">
+            {#each rows[i].segs as seg (seg.text)}
+              <span class={seg.hit ? "rx-hit" : ""}>{seg.text}</span>
+            {/each}
+          </span>
+          <span class="rx-verdict {rows[i].correct ? 'ok' : 'ng'}">
+            {rows[i].matched ? (rows[i].correct ? T.ok : T.ngNum(rows[i].num)) : T.none}
+          </span>
         </div>
       {/each}
     </div>

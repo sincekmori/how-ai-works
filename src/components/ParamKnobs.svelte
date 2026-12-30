@@ -122,9 +122,9 @@
 
   <div class="ll-controls">
     {#each T.tabs as name, i (name)}
-      <button class="btn {tab === i ? 'btn--accent' : ''} je-mono" onclick={() => (tab = i)}
-        >{name}</button
-      >
+      <button class="btn {tab === i ? 'btn--accent' : ''} je-mono" onclick={() => (tab = i)}>
+        {name}
+      </button>
     {/each}
   </div>
 
@@ -132,9 +132,9 @@
     <div class="ll-controls">
       <span class="sb-label" style="flex:0 0 auto">{T.tempPick}</span>
       {#each T.tempLabels as label, i (label)}
-        <button class="btn {temp === i ? 'btn--accent' : ''}" onclick={() => (temp = i)}
-          >{label}</button
-        >
+        <button class="btn {temp === i ? 'btn--accent' : ''}" onclick={() => (temp = i)}>
+          {label}
+        </button>
       {/each}
     </div>
     <p class="ll-status">{T.tempAsk}</p>
@@ -151,8 +151,11 @@
       <span class="je-mono">{maxTok}</span>
     </div>
     <div class="st-answer">
-      {#each T.lenTokens.slice(0, maxTok) as tok, i (i)}<span class="pk-tok">{tok}</span
-        >{/each}{#if maxTok < T.lenTokens.length}<span class="pk-cut">✂</span>{/if}
+      {#each T.lenTokens.slice(0, maxTok) as tok, i (i)}<span class="pk-tok">{tok}</span>{/each}{#if
+        maxTok < T.lenTokens.length
+      }
+        <span class="pk-cut">✂</span>
+      {/if}
     </div>
     <p class="ll-status st-read">{maxTok < T.lenTokens.length ? T.lenCut : T.lenOk}</p>
   {/if}

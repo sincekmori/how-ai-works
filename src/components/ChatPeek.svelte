@@ -205,8 +205,11 @@
     <div class="cp-msg user"><div class="cp-bubble">{T.user}</div></div>
     <div class="cp-msg ai">
       <div class="cp-bubble">
-        {#if pos > 0}<span>{head}{sep}</span><span class="cp-last">{lastWord}</span
-          >{/if}{#if !doneAll}<span class="cp-caret">▍</span>{/if}
+        {#if pos > 0}<span>{head}{sep}</span><span class="cp-last">{lastWord}</span>{/if}{#if
+          !doneAll
+        }
+          <span class="cp-caret">▍</span>
+        {/if}
       </div>
     </div>
   </div>
@@ -222,9 +225,9 @@
     <p class="ll-errlabel">{T.candLabel}</p>
     {#each T.steps[pos].cands as [w, p], i (w)}
       <div class="nw-row {i === 0 ? 'correct' : ''}">
-        <span class="nw-word"
-          >{w}{#if i === 0}<span class="nw-tag">{T.pickTag}</span>{/if}</span
-        >
+        <span class="nw-word">
+          {w}{#if i === 0}<span class="nw-tag">{T.pickTag}</span>{/if}
+        </span>
         <div class="ll-bar-track"><div class="ll-bar-fill" style={`width:${p}%`}></div></div>
         <span class="nw-pct">{p}%</span>
       </div>
