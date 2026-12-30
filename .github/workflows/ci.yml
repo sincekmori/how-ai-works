@@ -1,0 +1,36 @@
+name: CI
+
+# Runs the same gate as deploy.yml before a pull request is merged, so that a
+# dependency bump (e.g. an oxfmt release with new formatting rules) fails here
+# instead of blocking the deployment of main.
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+# Only the latest commit of a pull request matters; cancel its older runs.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+
+      - name: Lint & format check
+        run: bun run check
+
+      - name: Build (Astro + Pagefind)
+        run: bun run build

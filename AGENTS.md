@@ -78,6 +78,7 @@ It deploys to GitHub Pages at `https://sincekmori.github.io/how-ai-works/` via `
 `bun run preview` serves `./dist` — this is what the preview tooling runs, not a dev server.
 `bun run check` (oxfmt --check + oxlint `--deny-warnings`) is the CI gate; `bun run format` writes formatting.
 The gate fails on any lint warning, not just errors, so resolve every finding (fix it, or disable the rule with a written rationale in `.oxlintrc.json`) before committing — a clean `bun run check` is the bar, and it now matches the warnings the oxc editor extension surfaces.
+`.github/workflows/ci.yml` runs `bun run check` and `bun run build` on every pull request, and `deploy.yml` runs them again on `main` before deploying.
 
 ## i18n model
 
