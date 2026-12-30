@@ -92,9 +92,9 @@
     {#each T.steps.slice(0, pos) as step, i (i)}
       <div class="tl-row tl-{step.who}">
         <span class="tl-who">{T.whoLabel[step.who]}</span>
-        <span class="tl-text {step.who === 'act' || step.who === 'observe' ? 'je-mono' : ''}"
-          >{step.text}</span
-        >
+        <span class="tl-text {step.who === 'act' || step.who === 'observe' ? 'je-mono' : ''}">
+          {step.text}
+        </span>
       </div>
     {/each}
   </div>

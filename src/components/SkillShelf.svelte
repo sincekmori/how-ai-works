@@ -174,15 +174,15 @@
 
   <div class="ll-controls">
     {#each T.tasks as task, i (task.skill)}
-      <button class="btn {taskIdx === i ? 'btn--accent' : ''}" onclick={() => pick(i)}
-        >{task.label}</button
-      >
+      <button class="btn {taskIdx === i ? 'btn--accent' : ''}" onclick={() => pick(i)}>
+        {task.label}
+      </button>
     {/each}
   </div>
   <div class="ll-controls">
-    <button class="btn btn--accent" onclick={next} disabled={taskIdx === null || pos >= 3}
-      >{T.next}</button
-    >
+    <button class="btn btn--accent" onclick={next} disabled={taskIdx === null || pos >= 3}>
+      {T.next}
+    </button>
     <button class="btn" onclick={reset} disabled={taskIdx === null}>{T.reset}</button>
   </div>
 

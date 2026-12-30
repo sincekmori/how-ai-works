@@ -83,9 +83,9 @@
 
   {#each words as w, i (w)}
     <div class="nw-row {i === correct ? 'correct' : ''}">
-      <span class="nw-word"
-        >{w}{#if i === correct}<span class="nw-tag">{T.tag}</span>{/if}</span
-      >
+      <span class="nw-word">
+        {w}{#if i === correct}<span class="nw-tag">{T.tag}</span>{/if}
+      </span>
       <div class="ll-bar-track">
         <div class="ll-bar-fill" style={`width:${probs[i] * 100}%`}></div>
       </div>
